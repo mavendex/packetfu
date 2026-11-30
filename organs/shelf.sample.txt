@@ -1,0 +1,4 @@
+# Sample shelf. Not the house list of 23. No prices in this file.
+DataDigger|Name the columns and the gaps in a table you already hold.
+SecureSentry|Report listening ports, file modes, and services.
+MallShelf|Write one shelf page and leave every price blank.
