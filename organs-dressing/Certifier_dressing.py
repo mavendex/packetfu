@@ -3,30 +3,32 @@
 SPEC = {
     "name": "Certifier",
     "cli": "certifier",
-    "banner": "Print the dates on a certificate file you hold.",
-    "summary": "Read a local certificate and print its subject, the not-before date, and the not-after date.",
-    "bounds": "Reads files you pass. Does not issue certificates and does not change trust stores.",
+    "banner": "Check a host certificate and a file sha256.",
+    "summary": "Verify the TLS certificate a host presents: issuer, expiry, and whether it is currently valid. Also print the sha256 of files you name.",
+    "bounds": "This draft does not connect or hash a file. The organ it describes does not issue certificates and does not change trust stores.",
     "arguments": [
-        ["FILE", "Path to a certificate file on this machine."],
+        ["HOST", "The host whose certificate to verify."],
     ],
     "options": [
-        ["--issuer PATH", "A second certificate file to name as the claimed issuer."],
+        ["--port N", "TLS port on that host. Default: 443."],
+        ["--file PATH", "A file whose sha256 to print. May be repeated."],
     ],
     "output": [
-        ["note", "The certificate file you named."],
-        ["ok", "Subject and a date that is still comfortable."],
-        ["warn", "A not-after date that is close."],
-        ["fail", "The file is missing or is not a certificate."],
-        ["next", "The issuer file, when you named one."],
+        ["note", "The host and the port."],
+        ["ok", "Issuer, expiry, validity, or a file hash."],
+        ["warn", "A certificate that expires soon."],
+        ["fail", "A certificate that is not currently valid, or a hash that does not match."],
+        ["next", "A reminder that nothing was issued."],
     ],
     "sample": [
-        ["note", "source", "site.pem"],
-        ["ok", "subject", "site.example"],
-        ["ok", "not-before", "2026-01-01"],
-        ["warn", "not-after", "2026-12-01 (soon)"],
-        ["next", "issuer", "unnamed"],
+        ["note", "host", "shop.example:443"],
+        ["ok", "issuer", "House CA"],
+        ["ok", "expires", "2027-04-01"],
+        ["ok", "valid", "yes"],
+        ["ok", "sha256", "notes.txt hashed"],
+        ["next", "issued", "nothing"],
     ],
-    "example": "certifier --issuer ca.pem site.pem",
+    "example": "certifier --file notes.txt shop.example",
 }
 
 

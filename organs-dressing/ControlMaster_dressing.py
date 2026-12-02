@@ -3,31 +3,31 @@
 SPEC = {
     "name": "ControlMaster",
     "cli": "controlmaster",
-    "banner": "Print status for jobs listed in a file you wrote.",
-    "summary": "Read a local list of job names and print the status word you already recorded beside each name.",
-    "bounds": "Reads a list you wrote. Does not start, stop, or attach to processes.",
+    "banner": "Show unit state and whether named processes live.",
+    "summary": "Print systemd unit states and whether named processes are alive. Read-only unless you pass the restart flag for one unit.",
+    "bounds": "This draft does not query units or signal a process. The organ it describes restarts a unit only when the operator passes the flag.",
     "arguments": [
-        ["FILE", "Path to a job list you wrote on this machine."],
+        ["FILE", "Unit names and process names, one per line, in a file you wrote."],
     ],
     "options": [
-        ["--state NAME", "Which recorded states to show: any, running, or stopped. Default: any."],
+        ["--process NAME", "A process name whose liveness to print."],
+        ["--restart UNIT", "Restart this one unit. Omitted means read-only."],
     ],
     "output": [
-        ["note", "The list and the state filter you named."],
-        ["ok", "A job name and the status word recorded for it."],
-        ["warn", "A name with no recorded status."],
-        ["fail", "The list is missing or empty."],
-        ["next", "A reminder that the list was left as you wrote it."],
+        ["note", "That the board is this machine, and whether restart was asked."],
+        ["ok", "A unit that is active, or a process that is alive."],
+        ["warn", "A unit that is inactive, or a process that is missing."],
+        ["fail", "A unit name this machine does not know."],
+        ["next", "Whether a restart was invoked. Default is not invoked."],
     ],
     "sample": [
-        ["note", "source", "jobs.txt"],
-        ["note", "state", "any"],
-        ["ok", "backup", "stopped"],
-        ["ok", "digest", "running"],
-        ["warn", "unknown", "nightly"],
-        ["next", "list", "untouched"],
+        ["note", "host", "this-machine"],
+        ["ok", "unit", "house-digest active"],
+        ["warn", "unit", "house-backup inactive"],
+        ["ok", "process", "digest alive"],
+        ["next", "restart", "not invoked"],
     ],
-    "example": "controlmaster --state running jobs.txt",
+    "example": "controlmaster --process digest board.txt",
 }
 
 

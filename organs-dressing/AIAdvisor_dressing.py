@@ -3,31 +3,31 @@
 SPEC = {
     "name": "AIAdvisor",
     "cli": "aiadvisor",
-    "banner": "Offer three edits on a note you wrote.",
-    "summary": "Read a local note and print three short edit suggestions. The source file stays as it is.",
-    "bounds": "Reads a file you pass. Does not send the note and does not overwrite it.",
+    "banner": "Lay out a decision and leave the choice blank.",
+    "summary": "Turn a question you write into a worksheet of options, risks, costs, and house evidence. The recommendation line stays blank for the decider.",
+    "bounds": "This draft does not choose. The organ it describes reads a note you pass, does not send it, and does not fill the recommendation.",
     "arguments": [
-        ["FILE", "Path to a note or draft on this machine."],
+        ["FILE", "A local note that states the decision."],
     ],
     "options": [
-        ["--focus AIM", "What the three edits aim at: clarity, tone, or cut. Default: clarity."],
+        ["--options N", "How many options to lay on the sheet. Default: 3."],
     ],
     "output": [
-        ["note", "The note and the focus you named."],
-        ["ok", "How many edits were offered, then one line each."],
-        ["warn", "A paragraph long enough to cut."],
-        ["fail", "The file is missing or empty."],
-        ["next", "A reminder that the source file was left untouched."],
+        ["note", "The question, and that the recommendation is blank."],
+        ["ok", "One option, with its cost."],
+        ["warn", "A risk, or evidence the house file does not hold."],
+        ["fail", "The note is missing or states no decision."],
+        ["next", "The choice, left blank for the decider."],
     ],
     "sample": [
-        ["note", "source", "brief.md"],
-        ["note", "focus", "clarity"],
-        ["ok", "edits", "3"],
-        ["ok", "edit", "1 open with the ask"],
-        ["warn", "long", "paragraph 2 (180 words)"],
-        ["next", "file", "untouched"],
+        ["note", "question", "where notes should live"],
+        ["ok", "option", "local files"],
+        ["ok", "cost", "an evening"],
+        ["warn", "risk", "no second copy"],
+        ["note", "evidence", "brief.md on disk"],
+        ["next", "choice", "blank"],
     ],
-    "example": "aiadvisor --focus clarity brief.md",
+    "example": "aiadvisor --options 3 decision.md",
 }
 
 
